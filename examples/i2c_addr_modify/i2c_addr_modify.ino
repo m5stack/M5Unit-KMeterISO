@@ -17,7 +17,8 @@
 
 M5UnitKmeterISO kmeter;
 
-void setup() {
+void setup()
+{
     delay(2000);
     Serial.begin(115200);
     while (!kmeter.begin(&Wire, KMETER_DEFAULT_ADDR, 21, 22, 100000L)) {
@@ -25,12 +26,12 @@ void setup() {
     }
 
     if (kmeter.setI2CAddress(KMETER_DEFAULT_ADDR + 1)) {
-        Serial.printf("Modify KmeterISO I2C Addr to  %02X",
-                      KMETER_DEFAULT_ADDR + 1);
+        Serial.printf("Modify KmeterISO I2C Addr to  %02X", KMETER_DEFAULT_ADDR + 1);
     } else {
         Serial.println("I2C Addr Modify Fail");
     }
 }
 
-void loop() {
+void loop()
+{
 }
